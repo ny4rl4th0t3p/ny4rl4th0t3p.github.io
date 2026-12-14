@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { formatDate, type Post } from '../lib/posts';
+import { formatDate, obsLabel, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -21,10 +21,11 @@ const sections = headings.filter((heading) => heading.depth === 2 || heading.dep
   <main>
     <article aria-labelledby="post-title">
       <header class="post-header">
+        {obsLabel(post) && <p class="label">{obsLabel(post)}</p>}
         <h1 class="post-title" id="post-title">{post.data.title}</h1>
         <p class="meta">
-          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
-          {post.data.tags.map((tag) => <span class="scope">{tag}</span>)}
+          <time>{formatDate(post.data.date)}</time>
+          {post.data.tags.map((tag) => <span>{tag}</span>)}
         </p>
       </header>
       <div class="area post">

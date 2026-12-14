@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { areas } from '../data/projects';
 import { linkAttrs } from '../lib/links';
-import { obsLabel, postUrl, postsOf } from '../lib/posts';
+import { formatDate, obsLabel, postUrl, postsOf } from '../lib/posts';
 
 // Newest first, so the first one with a project's tag is its latest entry.
 const journal = await postsOf('journal');
@@ -102,9 +102,7 @@ const register = [
                     {issue.label.split('/').pop()}
                   </a>
                 ))}
-                <time datetime={post.data.date.toISOString().slice(0, 10)}>
-                  {post.data.date.toISOString().slice(0, 10)}
-                </time>
+                <time>{formatDate(post.data.date)}</time>
               </p>
             </li>
           ))

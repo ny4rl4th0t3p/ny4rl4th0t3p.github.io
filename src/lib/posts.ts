@@ -46,9 +46,9 @@ export async function postsOf(kind: Kind): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-// As MkDocs showed it: "Aug 4, 2026". Front matter dates are midnight UTC.
+// "2026-08-04", which <time> also understands as it is. Front matter dates are midnight UTC.
 export function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return date.toISOString().slice(0, 10);
 }
 
 const marker = '<!-- more -->';

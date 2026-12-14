@@ -393,13 +393,13 @@ main,
   font-size: 0.75rem;
 }
 
-/* Areas: the title stays in view on the left while its projects scroll past on the right */
+/* Lists and posts: the list's title, or the post's contents, stays in view on the left while the rest scrolls past */
 
 .area {
   display: grid;
   grid-template-columns: var(--side) minmax(0, var(--measure));
   column-gap: var(--gap);
-  border-top: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
   padding-block: 3rem;
 }
 
@@ -427,7 +427,11 @@ main,
 /* Entries */
 
 .entry + .entry {
-  margin-top: 3rem;
+  margin-top: 1.5rem;
+}
+
+.entry .label {
+  margin-bottom: 0.375rem;
 }
 
 .name {
@@ -451,14 +455,11 @@ main,
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
-  margin-top: 0.3rem;
-  font-family: var(--display);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-
-.scope {
+  margin-top: 0.375rem;
   color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .links {
@@ -495,6 +496,10 @@ main,
   line-height: 1.04;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.post-header .label {
+  margin-bottom: 1rem;
 }
 
 .post-header .meta {

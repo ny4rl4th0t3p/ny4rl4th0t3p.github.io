@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { excerpt, formatDate, kinds, postUrl, postsOf, type Kind } from '../lib/posts';
+import { excerpt, formatDate, kinds, obsLabel, postUrl, postsOf, type Kind } from '../lib/posts';
 
 interface Props {
   kind: Kind;
@@ -30,14 +30,15 @@ const posts = await Promise.all(
       <ol class="area-body post-list">
         {
           posts.map(({ post, excerpt }) => (
-            <li class="entry">
+            <li class="entry sheet">
+              {obsLabel(post) && <p class="label">{obsLabel(post)}</p>}
               <h2 class="name">
                 <a href={postUrl(post)}>{post.data.title}</a>
               </h2>
               <p class="meta">
-                <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+                <time>{formatDate(post.data.date)}</time>
                 {post.data.tags.map((tag) => (
-                  <span class="scope">{tag}</span>
+                  <span>{tag}</span>
                 ))}
               </p>
               <div class="prose excerpt" set:html={excerpt} />
