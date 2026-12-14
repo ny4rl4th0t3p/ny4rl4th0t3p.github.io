@@ -1,4 +1,5 @@
 ---
+// One project on its area's sheet.
 import type { Project } from '../data/projects';
 import { linkAttrs } from '../lib/links';
 import { postUrl, type Post } from '../lib/posts';
@@ -11,17 +12,17 @@ interface Props {
 const { project, latest } = Astro.props;
 ---
 
-<article class="entry">
-  <h3 class="name"><a href={project.href} {...linkAttrs(project.href)}>{project.name}</a></h3>
-  <p class="meta">
-    {project.version && <span class="version">{project.version}</span>}
-    <span class="scope">{project.scope}</span>
+<li class="project">
+  <h4><a href={project.href} {...linkAttrs(project.href)}>{project.name}</a></h4>
+  <p class="project-meta">
+    {project.version && <span>{project.version}</span>}
+    <span>{project.scope}</span>
   </p>
-  <p class="summary">{project.summary}</p>
+  <p>{project.summary}</p>
 
   {
     project.links && (
-      <ul class="links">
+      <ul class="project-links" aria-label={`${project.name} links`}>
         {project.links.map((link) => (
           <li>
             <a href={link.href} {...linkAttrs(link.href)}>
@@ -35,43 +36,12 @@ const { project, latest } = Astro.props;
 
   {
     project.parts && (
-      <ul class="parts">
+      <ul class="project-links" aria-label={`Parts of ${project.name}`}>
         {project.parts.map((part) => (
           <li>
-            <p class="part-head">
-              <a href={part.href} {...linkAttrs(part.href)}>
-                {part.name}
-              </a>
-              <span class="version">{part.version}</span>
-            </p>
-            <p class="part-summary">{part.summary}</p>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-
-  {
-    project.findings && (
-      <ul class="findings" aria-label={`Findings from ${project.name}`}>
-        {project.findings.map((finding) => (
-          <li>
-            <a href={finding.post} {...linkAttrs(finding.post)}>
-              {finding.title}
+            <a href={part.href} {...linkAttrs(part.href)}>
+              {part.label}
             </a>
-            {finding.filed && (
-              <span class="note">
-                , filed as{' '}
-                {finding.filed.map((issue, i) => (
-                  <>
-                    {i > 0 && ' and '}
-                    <a href={issue.href} {...linkAttrs(issue.href)}>
-                      {issue.label}
-                    </a>
-                  </>
-                ))}
-              </span>
-            )}
           </li>
         ))}
       </ul>
@@ -80,11 +50,9 @@ const { project, latest } = Astro.props;
 
   {
     latest && (
-      <ul class="findings" aria-label={`Latest journal entry on ${project.name}`}>
-        <li>
-          Latest in the journal: <a href={postUrl(latest)}>{latest.data.title}</a>
-        </li>
-      </ul>
+      <p class="project-latest">
+        Latest in the journal: <a href={postUrl(latest)}>{latest.data.title}</a>
+      </p>
     )
   }
-</article>
+</li>

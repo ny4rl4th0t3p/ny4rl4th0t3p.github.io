@@ -217,27 +217,180 @@ main,
   color: var(--ink);
 }
 
+/* Small mono lines: the hero's, a sheet's number and area, an observation's number */
+
+.label {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 /* The one loud element */
 
 .hero {
-  padding-block: clamp(3rem, 10vw, 8rem) clamp(3rem, 8vw, 6rem);
+  padding-block: clamp(2rem, 6vw, 3.5rem) 2.5rem;
 }
 
 .hero h1 {
-  max-width: 15ch;
-  font-size: clamp(2.6rem, 7.5vw, 6.25rem);
+  font-size: clamp(2.5rem, 5.7vw, 4rem);
   font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.hero .label {
+  margin-bottom: 1.5rem;
 }
 
 .lede {
   max-width: var(--measure);
-  margin-top: 2rem;
-  margin-left: calc(var(--side) + var(--gap));
+  margin-top: 1.5rem;
   font-size: 1.1875rem;
   color: var(--muted);
+}
+
+.hero-home {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.register {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.375rem 1rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.register dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* The home page's sections */
+
+.block {
+  padding-top: 4rem;
+}
+
+.block-title {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* One sheet per area, side by side where they fit */
+
+.sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+  gap: 1.5rem;
+}
+
+.sheet {
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.sheet .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.sheet h3 {
+  margin-top: 0.875rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.projects {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.project + .project {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.project h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin-block: 0.125rem 0.5rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  margin-top: 0.5rem;
+  font-family: var(--display);
+  font-size: 0.9375rem;
+}
+
+.project-latest {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* The findings: number, title, then project, filed issues and date */
+
+.observations {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.observations li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 16rem;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.observation-title {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.observation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
 }
 
 /* Areas: the title stays in view on the left while its projects scroll past on the right */
@@ -304,17 +457,8 @@ main,
   line-height: 1.4;
 }
 
-.version {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 .scope {
   color: var(--muted);
-}
-
-.summary {
-  margin-top: 0.75rem;
 }
 
 .links {
@@ -324,59 +468,6 @@ main,
   margin-top: 0.75rem;
   font-family: var(--display);
   font-size: 0.9375rem;
-}
-
-/* A suite's parts: a compact grid inside its entry */
-
-.parts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1.25rem 2rem;
-  margin-top: 1.5rem;
-}
-
-.part-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.75rem;
-  font-family: var(--display);
-}
-
-.part-head a {
-  font-weight: 600;
-}
-
-.part-head .version {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.part-summary {
-  margin-top: 0.15rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-/* Findings: set apart from the other links, because they are the evidence */
-
-.findings {
-  margin-top: 1.25rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--accent);
-  font-family: var(--display);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
-.findings li + li {
-  margin-top: 0.5rem;
-}
-
-.note {
-  color: var(--muted);
 }
 
 /* The blog index */
@@ -641,8 +732,9 @@ main,
     max-height: none;
   }
 
-  .lede {
-    margin-left: 0;
+  .hero-home,
+  .observations li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .area {
