@@ -9,7 +9,7 @@ export async function feed(context: APIContext, kind: Kind): Promise<Response> {
   const { url, title, feed: description } = kinds[kind];
   const posts = await postsOf(kind);
   return rss({
-    title: `ny4rl4th0t3p · ${title}`,
+    title: `Kunnandi · ${title}`,
     description,
     site,
     // The feed's own address, which feed readers use to confirm where it lives.
