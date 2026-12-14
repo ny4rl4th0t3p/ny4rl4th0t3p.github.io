@@ -1,7 +1,7 @@
 ---
 import Lockup from '../assets/lockup.svg';
 import ThemeToggle from './ThemeToggle.astro';
-import { findingsUrl, githubUrl, journalUrl } from '../data/projects';
+import { aboutUrl, findingsUrl, githubUrl, journalUrl } from '../data/projects';
 import { linkAttrs } from '../lib/links';
 ---
 
@@ -11,6 +11,7 @@ import { linkAttrs } from '../lib/links';
     <a href="/#work">Work</a>
     <a href={findingsUrl}>Findings</a>
     <a href={journalUrl}>Journal</a>
+    <a href={aboutUrl}>About</a>
     <a href={githubUrl} {...linkAttrs(githubUrl)}>GitHub</a>
     <ThemeToggle />
   </nav>

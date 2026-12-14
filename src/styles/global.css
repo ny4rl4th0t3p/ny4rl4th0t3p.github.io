@@ -582,6 +582,10 @@ main,
   letter-spacing: -0.01em;
 }
 
+.prose > :first-child {
+  margin-top: 0;
+}
+
 .prose h3 {
   margin-top: 2em;
   font-size: 1.25rem;
@@ -641,6 +645,24 @@ main,
   border-radius: 3px;
   background: color-mix(in srgb, var(--rule) 55%, transparent);
   overflow-wrap: anywhere;
+}
+
+/* The About page's drawing of the mark on its grid */
+
+.mark {
+  width: 11rem;
+  margin: 1.1em 0 0;
+}
+
+.mark svg {
+  display: block;
+  background: var(--sheet);
+}
+
+.mark-grid {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 0.2;
 }
 
 /* Wide code and tables scroll inside their own box, never the page */

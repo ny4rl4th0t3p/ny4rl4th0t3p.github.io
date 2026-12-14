@@ -34,6 +34,7 @@ export interface Area {
 
 export const findingsUrl = '/blog/';
 export const journalUrl = '/journal/';
+export const aboutUrl = '/about/';
 export const githubUrl = 'https://github.com/ny4rl4th0t3p';
 
 const post = (slug: string) => `${findingsUrl}${slug}/`;

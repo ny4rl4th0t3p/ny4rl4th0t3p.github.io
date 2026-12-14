@@ -1,11 +1,12 @@
 ---
-import { githubUrl } from '../data/projects';
+import { aboutUrl, githubUrl } from '../data/projects';
 import { linkAttrs } from '../lib/links';
 ---
 
 <footer class="bottom">
   <p>Kunnandi · independent software</p>
   <ul>
+    <li><a href={aboutUrl}>About</a></li>
     <li><a href={githubUrl} {...linkAttrs(githubUrl)}>{githubUrl.replace('https://', '')}</a></li>
     <li><a href="/blog/rss.xml">Findings feed</a></li>
     <li><a href="/journal/rss.xml">Journal feed</a></li>
