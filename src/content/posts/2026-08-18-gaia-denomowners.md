@@ -4,6 +4,7 @@ description: 'On the Cosmos Hub, DenomOwners silently returns incomplete holder 
 slug: denomowners-under-reports-holders-on-cosmoshub-4
 date: 2026-08-18
 kind: finding
+obs: 2
 tags:
   - Cosmos Hub
   - stateward

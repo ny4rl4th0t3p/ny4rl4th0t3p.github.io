@@ -4,6 +4,7 @@ description: 'A probe of the 3,855 endpoints in cosmos/chain-registry finds 60% 
 slug: 60-of-the-endpoints-in-cosmoschain-registry-fail-liveness
 date: 2026-08-04
 kind: finding
+obs: 1
 tags:
   - chain-registry
   - chain-registry-sentinel

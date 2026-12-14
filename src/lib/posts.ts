@@ -27,9 +27,22 @@ export const kinds: Record<Kind, { url: string; title: string; summary: string; 
 
 export const postUrl = (post: Post) => `${kinds[post.data.kind].url}${post.id}/`;
 
-// Newest first.
+// A finding's observation number, as "OBS-01". A journal entry has none.
+export function obsLabel(post: Post): string | undefined {
+  return post.data.kind === 'finding' ? `OBS-${String(post.data.obs).padStart(2, '0')}` : undefined;
+}
+
+// Newest first. Two findings with the same observation number fail the build.
 export async function postsOf(kind: Kind): Promise<Post[]> {
   const posts = await getCollection('posts', (post) => post.data.kind === kind);
+  const numbered = new Map<string, Post>();
+  for (const post of posts) {
+    const obs = obsLabel(post);
+    if (!obs) continue;
+    const other = numbered.get(obs);
+    if (other) throw new Error(`${obs} is used twice: ${other.filePath} and ${post.filePath}`);
+    numbered.set(obs, post);
+  }
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

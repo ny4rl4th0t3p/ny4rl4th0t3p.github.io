@@ -4,6 +4,7 @@ description: 'About 30% of the observable cosmoshub-4 nodes sit in Hetzner’s n
 slug: half-of-the-cosmos-hubs-peer-connections-land-on-three-hosting-providers
 date: 2026-09-05
 kind: finding
+obs: 4
 tags:
   - Cosmos Hub
   - nodemap
