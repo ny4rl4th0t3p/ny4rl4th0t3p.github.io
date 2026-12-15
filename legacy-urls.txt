@@ -1,0 +1,18 @@
+# Every address this site published on ny4rl4th0t3p.github.io before it moved to its own domain.
+# Other projects' issues link to some of them, so each must keep working, as a page or as a redirect.
+# Frozen: nothing is added or removed.
+/
+/blog/
+/blog/rss.xml
+/blog/60-of-the-endpoints-in-cosmoschain-registry-fail-liveness/
+/blog/denomowners-under-reports-holders-on-cosmoshub-4/
+/blog/a-module-account-at-account_number-0-three-chains-deep/
+/blog/half-of-the-cosmos-hubs-peer-connections-land-on-three-hosting-providers/
+/blog/tac-what-the-exploit-left-in-the-tree/
+/blog/playhold-v0-3-what-a-game-server-needs-before-strangers-play/
+/journal/
+/journal/rss.xml
+/journal/playhold-v0-3-what-a-game-server-needs-before-strangers-play/
+/journal/playhold-v0-4-three-repositories-one-direction/
+/journal/build-a-multiplayer-game-in-go-that-survives-a-restart/
+/journal/a-godot-client-for-a-game-server-you-host/

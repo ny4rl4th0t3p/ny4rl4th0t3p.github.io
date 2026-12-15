@@ -4,6 +4,7 @@ description: 'On injective-1 the tokenfactory module account holds account_numbe
 slug: a-module-account-at-account_number-0-three-chains-deep
 date: 2026-08-25
 kind: finding
+obs: 3
 tags:
   - Injective
   - stateward

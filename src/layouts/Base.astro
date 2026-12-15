@@ -2,14 +2,17 @@
 // Self-hosted fonts: bundled into the build, so the page makes no request to a font service.
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
+  canonical?: boolean; // false on the 404 page, which has no address of its own
 }
 
-const { title, description } = Astro.props;
+const { title, description, canonical = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -20,6 +23,21 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
+    {canonical && <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:site_name" content="Kunnandi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={url.href} />}
+    <meta property="og:image" content={new URL('/social-card.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kunnandi: small tools, measured against what is actually live." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title="Findings" href="/blog/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Journal" href="/journal/rss.xml" />
     <!-- Applies a saved theme before the page draws, so it never flashes the other one. -->

@@ -3,47 +3,114 @@ import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { areas } from '../data/projects';
-import { postsOf } from '../lib/posts';
+import { aboutUrl, areas } from '../data/projects';
+import { linkAttrs } from '../lib/links';
+import { formatDate, obsLabel, postUrl, postsOf } from '../lib/posts';
 
 // Newest first, so the first one with a project's tag is its latest entry.
 const journal = await postsOf('journal');
 const latestFor = (tag?: string) => (tag ? journal.find((post) => post.data.tags.includes(tag)) : undefined);
+
+// Each finding's project and filed issues come from projects.ts, matched by the post's address. A finding missing on
+// either side fails the build.
+const projects = areas.flatMap((area) => area.projects);
+const details = new Map(
+  projects.flatMap((project) =>
+    (project.findings ?? []).map((finding) => [finding.post, { project, filed: finding.filed ?? [] }] as const),
+  ),
+);
+const observations = (await postsOf('finding')).map((post) => {
+  const url = postUrl(post);
+  const detail = details.get(url);
+  if (!detail) throw new Error(`${url} is not listed under any project in src/data/projects.ts`);
+  return { post, url, ...detail };
+});
+if (details.size !== observations.length) throw new Error('src/data/projects.ts lists a finding that has no post');
+
+const issues = new Set(observations.flatMap(({ filed }) => filed.map((issue) => issue.href)));
+const register = [
+  ['projects', projects.length],
+  ['findings', observations.length],
+  ['issues filed', `${issues.size} upstream`],
+  ['licence', 'Apache 2.0'],
+];
 ---
 
 <Base
-  title="ny4rl4th0t3p"
+  title="Kunnandi"
   description="Self-hostable backend software, and findings anyone can reproduce."
 >
   <Header />
 
   <main>
-    <section class="hero">
-      <h1>Software you host yourself, and evidence you can rerun.</h1>
-      <p class="lede">
-        I build small, focused backend tools: game servers a small team can run on one machine, and instruments that
-        check what networks and registries declare against what is actually live. Everything is Apache 2.0 and
-        self-hostable, and every finding comes with a reproduction, filed where it belongs.
-      </p>
+    <section class="hero hero-home">
+      <div>
+        <p class="label">
+          <a href={aboutUrl}>Kunnandi</a>, from Old Norse <span lang="non">kunna</span>, “know how to”
+        </p>
+        <h1>Small tools, measured against what is actually live.</h1>
+        <p class="lede">
+          Independent backend software for blockchain infrastructure and multiplayer games. Self-hosted, Apache 2.0, and
+          every finding comes with a reproduction.
+        </p>
+      </div>
+      <dl class="register">
+        {
+          register.map(([name, value]) => (
+            <>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </>
+          ))
+        }
+      </dl>
     </section>
 
-    <div id="work">
-      {
-        areas.map((area) => (
-          <section class="area" id={area.id} aria-labelledby={`${area.id}-title`}>
-            <div class="area-head">
-              <h2 id={`${area.id}-title`}>{area.title}</h2>
-              <p>{area.summary}</p>
-            </div>
-            <div class="area-body">
-              {area.projects.map((project) => (
-                <Entry project={project} latest={latestFor(project.journal)} />
-              ))}
-            </div>
-          </section>
-        ))
-      }
-    </div>
+    <section class="block" id="work" aria-labelledby="work-title">
+      <h2 class="block-title" id="work-title">Sheets</h2>
+      <div class="sheets">
+        {
+          areas.map((area, i) => (
+            <article class="sheet" id={area.id} aria-labelledby={`${area.id}-title`}>
+              <p class="label">
+                Sheet {String(i + 1).padStart(2, '0')} · {area.title}
+              </p>
+              <h3 id={`${area.id}-title`}>{area.summary}</h3>
+              <ul class="projects">
+                {area.projects.map((project) => (
+                  <Entry project={project} latest={latestFor(project.journal)} />
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="observations-title">
+      <h2 class="block-title" id="observations-title">Observations</h2>
+      <ol class="observations">
+        {
+          observations.map(({ post, url, project, filed }) => (
+            <li>
+              <span class="label">{obsLabel(post)}</span>
+              <a class="observation-title" href={url}>
+                {post.data.title}
+              </a>
+              <p class="observation-meta">
+                <span>{project.name}</span>
+                {filed.map((issue) => (
+                  <a href={issue.href} {...linkAttrs(issue.href)}>
+                    {issue.label.split('/').pop()}
+                  </a>
+                ))}
+                <time>{formatDate(post.data.date)}</time>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
   </main>
 
   <Footer />

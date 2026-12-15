@@ -1,6 +1,6 @@
 name: pages
 
-# Every push and pull request builds the site and checks its links; only main deploys.
+# Every push and pull request builds and checks the site; only main deploys.
 on:
   push:
   pull_request:
@@ -26,7 +26,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
+      # Old addresses, requests to other hosts, contrast and the home page's size: see scripts/check-dist.mjs.
+      - run: npm run check
       # Links within the site, section links included, checked offline: full https:// URLs are never fetched, so
       # another site being down can't fail the build. A folder link resolves to its index.html, as on GitHub Pages.
       - uses: lycheeverse/lychee-action@v2.9.0

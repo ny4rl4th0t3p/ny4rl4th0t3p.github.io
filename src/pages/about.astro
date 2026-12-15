@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { findingsUrl, githubUrl, journalUrl } from '../data/projects';
+import { linkAttrs } from '../lib/links';
+
+// The meanings of the name are quoted from Faulkes and Brodeur, never paraphrased.
+const brodeur =
+  'https://en.wikisource.org/wiki/The_Prose_Edda_(1916_translation_by_Arthur_Gilchrist_Brodeur)/Gylfaginning';
+---
+
+<Base
+  title="About · Kunnandi"
+  description="What the name and the mark mean, how the work is done, and who does it."
+>
+  <Header />
+
+  <main>
+    <section class="area" aria-labelledby="about-title">
+      <div class="area-head">
+        <h1 id="about-title">About</h1>
+        <p>What the name and the mark mean, how the work is done, and who does it.</p>
+      </div>
+      <div class="area-body prose">
+        <h2>The name</h2>
+        <p>
+          <i lang="non">Kunnandi</i> is Old Norse. It is the present participle of the verb <i lang="non">kunna</i>, which
+          Anthony Faulkes, in the glossary to <cite>Snorri Sturluson, Edda: Prologue and Gylfaginning</cite> (second
+          edition, Viking Society for Northern Research, 2005), gives as “know how to”. The same glossary has <i lang="non">kunnandi</i> as a noun: “ability,
+          accomplishment (something one knows how to do)”.
+        </p>
+        <p>
+          The word is in the <cite>Prose Edda</cite> itself. When Thor and his companions reach the hall of
+          Útgarða-Loki, they are told:
+        </p>
+        <blockquote>
+          <p>“No one shall be here with us who knows not some kind of craft or cunning surpassing most men.”</p>
+        </blockquote>
+        <p>
+          In the Old Norse, “craft or cunning” is <i lang="non">list eða kunnandi</i>. The translation is <a
+            href={brodeur}
+            {...linkAttrs(brodeur)}>Arthur Gilchrist Brodeur’s</a
+          >, from 1916.
+        </p>
+        <p>
+          The line I use with the name, <em>the one who knows how</em>, is mine, not a dictionary’s.
+        </p>
+
+        <h2>The mark</h2>
+        <svg
+          class="mark"
+          viewBox="9.5 3.5 25 37.5"
+          role="img"
+          aria-label="The mark: a bar, a line and a diamond-shaped weight"
+        >
+          <path d="M9.5 3.5H34.5V9H24.75V19.6L31.5 28.5L22 41L12.5 28.5L19.25 19.6V9H9.5Z" fill="currentColor"></path>
+        </svg>
+        <p>
+          The mark is a plumb line: a weight on a string. Hung freely, it shows whether a wall is really vertical,
+          whatever the drawing says. It is a craftsman’s test of what is true.
+        </p>
+        <p>
+          That is what much of the work here does. A registry lists endpoints as if they all answered. A query returns a
+          list as if it were complete. I build tools that check what systems declare against what is actually live, and I
+          publish what they find.
+        </p>
+
+        <h2>How the work is done</h2>
+        <ul>
+          <li><strong>Small and focused.</strong> Each tool does one job.</li>
+          <li><strong>Yours to run.</strong> Everything is self-hosted and licensed under Apache 2.0.</li>
+          <li>
+            <strong>Evidence first.</strong> Every <a href={findingsUrl}>finding</a> states the claim, the evidence, the
+            cause, and a reproduction anyone can run.
+          </li>
+          <li>
+            <strong>Reported where it belongs.</strong> When a finding is a problem in someone else’s project, I file it
+            there, with the evidence.
+          </li>
+          <li>
+            <strong>Links that last.</strong> The address of a published page never changes. If a page has to move, the old
+            address leads to the new one.
+          </li>
+        </ul>
+        <p>
+          The <a href={journalUrl}>journal</a> follows the software as it grows: what each release built, measured and
+          taught.
+        </p>
+
+        <h2>Who</h2>
+        <p>
+          I’m one engineer, working independently. Kunnandi is the name I publish under. On GitHub I’m <a
+            href={githubUrl}
+            {...linkAttrs(githubUrl)}>ny4rl4th0t3p</a
+          >, and that’s where the projects are.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          For questions, bug reports, collaboration or work, open an issue or a discussion on the project’s repository.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
