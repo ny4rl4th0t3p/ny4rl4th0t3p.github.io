@@ -4,7 +4,7 @@ import { postPlugins } from './src/lib/markdown.ts';
 
 // A static site: no adapter, no server. GitHub Pages serves dist/.
 export default defineConfig({
-  site: 'https://ny4rl4th0t3p.github.io',
+  site: 'https://kunnandi.dev',
   // The dev and preview servers listen on every interface, so the site can be opened from outside the VM.
   server: { host: true },
   // Journal entries published under /blog/ before the journal had its own list. Without an adapter, each is a page

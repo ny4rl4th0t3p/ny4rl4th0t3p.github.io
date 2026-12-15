@@ -74,7 +74,7 @@ export const areas: Area[] = [
         summary:
           'A public, aggregate map of the nodes in a CometBFT network: where they are, who hosts them and which versions they run, private by construction.',
         links: [
-          { label: 'Live map', href: 'https://ny4rl4th0t3p.github.io/nodemap-ui/' },
+          { label: 'Live map', href: 'https://kunnandi.dev/nodemap-ui/' },
           { label: 'Instance', href: 'https://github.com/ny4rl4th0t3p/nodemap-ui' },
         ],
         findings: [
@@ -115,8 +115,8 @@ export const areas: Area[] = [
         summary:
             'A self-hosted game backend in Go, built from authoritative rooms and composable modules. Matches survive a restart, a crash and a deploy.',
         links: [
-          { label: 'Documentation', href: 'https://ny4rl4th0t3p.github.io/playhold/' },
-          { label: 'Tutorial', href: 'https://ny4rl4th0t3p.github.io/playhold/tutorial/a-module.html' },
+          { label: 'Documentation', href: 'https://kunnandi.dev/playhold/' },
+          { label: 'Tutorial', href: 'https://kunnandi.dev/playhold/tutorial/a-module.html' },
           { label: 'Journal', href: journalUrl },
         ],
         journal: 'playhold',
@@ -130,11 +130,11 @@ export const areas: Area[] = [
     projects: [
       {
         name: 'Seedward',
-        href: 'https://ny4rl4th0t3p.github.io/seedward-suite',
+        href: 'https://kunnandi.dev/seedward-suite',
         scope: 'Cosmos SDK chain launches',
         summary:
           'A suite for launching chains under an M-of-N committee, with a rehearsed genesis and a tamper-evident record of every decision.',
-        links: [{ label: 'Demo', href: 'https://ny4rl4th0t3p.github.io/seedward-suite/demo/' }],
+        links: [{ label: 'Demo', href: 'https://kunnandi.dev/seedward-suite/demo/' }],
         parts: [
           { label: 'chaincoord', href: 'https://github.com/ny4rl4th0t3p/seedward-chaincoord' },
           { label: 'Web UI', href: 'https://github.com/ny4rl4th0t3p/seedward-chaincoord-web' },
@@ -151,7 +151,7 @@ export const areas: Area[] = [
         summary:
           'A multi-chain faucet in a single static Go binary, with a layered abuse gate and per-address rate limits.',
         links: [
-          { label: 'Documentation', href: 'https://ny4rl4th0t3p.github.io/pour' },
+          { label: 'Documentation', href: 'https://kunnandi.dev/pour' },
           { label: 'Design document', href: 'https://github.com/ny4rl4th0t3p/pour/blob/main/docs/DESIGN.md' },
         ],
       },
