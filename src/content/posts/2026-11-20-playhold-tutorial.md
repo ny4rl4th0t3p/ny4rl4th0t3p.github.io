@@ -11,7 +11,7 @@ tags:
 
 [playhold](https://github.com/ny4rl4th0t3p/playhold) is a self-hosted game backend in Go: your game's rules run on
 your server, in rooms that handle one move at a time, and with a database, every room is saved as it changes, so a
-match survives a restart, a crash or a deploy. It now has a [tutorial](https://ny4rl4th0t3p.github.io/playhold/tutorial/a-module.html)
+match survives a restart, a crash or a deploy. It now has a [tutorial](https://kunnandi.dev/playhold/tutorial/a-module.html)
 that builds a game on it, from an empty folder to two people playing in their browsers.
 
 <!-- more -->
@@ -78,7 +78,7 @@ anyone used playhold without knowing how it works inside, even if that someone w
 
 ## Try it
 
-The [tutorial](https://ny4rl4th0t3p.github.io/playhold/tutorial/a-module.html) needs Go, Node and Docker. I haven't yet
+The [tutorial](https://kunnandi.dev/playhold/tutorial/a-module.html) needs Go, Node and Docker. I haven't yet
 followed it myself from an empty folder on a clean machine, so if a step doesn't work as written, tell me in the
 [Tutorial feedback](https://github.com/ny4rl4th0t3p/playhold/discussions/1) discussion, and I'll fix the page or the code.
 playhold is a hobby project, early in development, and its API can still change.

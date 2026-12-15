@@ -31,13 +31,13 @@ on sends its moves and gets the player's view of the room through signals. What 
 
 ## The same game, two clients
 
-The SDK's sample is the tic-tac-toe of playhold's [tutorial](https://ny4rl4th0t3p.github.io/playhold/tutorial/a-module.html),
+The SDK's sample is the tic-tac-toe of playhold's [tutorial](https://kunnandi.dev/playhold/tutorial/a-module.html),
 as a client of the tutorial's last server: the board, a clock for each turn, the score across games, a rematch. The
 tutorial's own client is a browser page, and the two play each other, one in Godot and one in a browser, over the same
 server, since the server only knows rooms and messages, not what draws them.
 
 So the tutorial now says on its first page that it builds a server and a client, either a page or a Godot game, and has
-a page for the Godot one: [A Godot client](https://ny4rl4th0t3p.github.io/playhold/tutorial/a-godot-client.html).
+a page for the Godot one: [A Godot client](https://kunnandi.dev/playhold/tutorial/a-godot-client.html).
 
 ## A Godot API, not a port
 
@@ -56,7 +56,7 @@ soon as typed code used it.
 
 The quick fix was a patched copy of the `.proto` for Godot alone, and it would have left anyone reading the SDK next to
 the others wondering why the names didn't match. So playhold renamed the three in its own `.proto`, in
-[v0.5.0](https://ny4rl4th0t3p.github.io/playhold/changelog.html): the SDKs moved to the new names, and the sample game
+[v0.5.0](https://kunnandi.dev/playhold/changelog.html): the SDKs moved to the new names, and the sample game
 and the tutorial to the new version. Not one byte on the wire changed: a client built before the renames still talks
 to a server built after them.
 
@@ -79,7 +79,7 @@ took three fixes:
 
 The SDK is at [v0.5.0](https://github.com/ny4rl4th0t3p/playhold-sdk-godot/tree/v0.5.0), for playhold v0.5, tested with
 Godot 4.7.2. Copy its `addons/playhold/` into a project, and start from the tutorial's
-[Godot page](https://ny4rl4th0t3p.github.io/playhold/tutorial/a-godot-client.html) or the
-[reference](https://ny4rl4th0t3p.github.io/playhold/reference/sdk-godot.html). If something doesn't work as written, or
+[Godot page](https://kunnandi.dev/playhold/tutorial/a-godot-client.html) or the
+[reference](https://kunnandi.dev/playhold/reference/sdk-godot.html). If something doesn't work as written, or
 feels wrong for Godot, tell me in the [Godot SDK feedback](https://github.com/ny4rl4th0t3p/playhold/discussions/2)
 discussion. playhold is a hobby project, early in development, and its API can still change.
