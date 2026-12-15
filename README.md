@@ -1,6 +1,6 @@
 # Kunnandi
 
-Source for the Kunnandi site, [ny4rl4th0t3p.github.io](https://ny4rl4th0t3p.github.io), a static site built with Astro.
+Source for the Kunnandi site, [kunnandi.dev](https://kunnandi.dev), a static site built with Astro.
 Needs Node 22.23.4 or later.
 
 ```sh
