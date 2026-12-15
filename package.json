@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test scripts/check-dist.test.mjs",
+    "check": "node scripts/check-dist.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.7",

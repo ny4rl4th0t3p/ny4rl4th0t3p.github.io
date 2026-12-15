@@ -647,22 +647,11 @@ main,
   overflow-wrap: anywhere;
 }
 
-/* The About page's drawing of the mark on its grid */
+/* The About page's drawing of the mark, straight on the page's grid */
 
 .mark {
-  width: 11rem;
-  margin: 1.1em 0 0;
-}
-
-.mark svg {
   display: block;
-  background: var(--sheet);
-}
-
-.mark-grid {
-  fill: none;
-  stroke: var(--rule);
-  stroke-width: 0.2;
+  width: 5rem;
 }
 
 /* Wide code and tables scroll inside their own box, never the page */

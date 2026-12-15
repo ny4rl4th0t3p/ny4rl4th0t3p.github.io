@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { areas } from '../data/projects';
+import { aboutUrl, areas } from '../data/projects';
 import { linkAttrs } from '../lib/links';
 import { formatDate, obsLabel, postUrl, postsOf } from '../lib/posts';
 
@@ -45,7 +45,9 @@ const register = [
   <main>
     <section class="hero hero-home">
       <div>
-        <p class="label">PLUMB · <span lang="non">kunna</span> (Old Norse) “know how to”</p>
+        <p class="label">
+          <a href={aboutUrl}>Kunnandi</a>, from Old Norse <span lang="non">kunna</span>, “know how to”
+        </p>
         <h1>Small tools, measured against what is actually live.</h1>
         <p class="lede">
           Independent backend software for blockchain infrastructure and multiplayer games. Self-hosted, Apache 2.0, and
