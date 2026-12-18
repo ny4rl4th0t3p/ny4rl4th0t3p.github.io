@@ -74,7 +74,7 @@ export const areas: Area[] = [
         summary:
           'A public, aggregate map of the nodes in a CometBFT network: where they are, who hosts them and which versions they run, private by construction.',
         links: [
-          { label: 'Live map', href: 'https://kunnandi.dev/nodemap-ui/' },
+          { label: 'Live map', href: 'https://map.kunnandi.dev/' },
           { label: 'Instance', href: 'https://github.com/ny4rl4th0t3p/nodemap-ui' },
         ],
         findings: [
