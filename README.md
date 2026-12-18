@@ -24,6 +24,8 @@ npm test          # tests the checks themselves
 - `/blog/rss.xml` is the feed of the findings, `/journal/rss.xml` the journal's.
 - `redirects` in `astro.config.mjs` sends the one journal entry first published under `/blog/` to `/journal/`.
 - `legacy-urls.txt`: the addresses published before the site gets its own domain. Each must keep working. Frozen.
+- `brand/`: the logo files, and `tokens.css`, the colours of both themes. Sites on kunnandi.dev subdomains keep a dated
+  copy of `tokens.css`: change the colours here, then refresh the copies.
 
 Every push and pull request runs `.github/workflows/pages.yml`: it builds the site, runs `npm test` and `npm run check`,
 and checks the internal links and section anchors offline with [lychee](https://github.com/lycheeverse/lychee). Pushes to

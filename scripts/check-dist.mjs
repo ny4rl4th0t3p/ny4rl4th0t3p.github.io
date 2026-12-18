@@ -1,7 +1,7 @@
 // Checks the built site in dist/. Run it after a build, with npm run check. It fails if:
 // - an address in legacy-urls.txt has no file in dist/;
 // - a page or stylesheet loads anything from another host (links to other sites are fine);
-// - a text color in global.css has too little contrast, or the two copies of the dark colors differ;
+// - a text color in brand/tokens.css has too little contrast, or the two copies of the dark colors differ;
 // - the home page is over its size limit.
 // It reads the markup only: it can't see a request made by a script.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -108,8 +108,8 @@ export function externalInHtml(html) {
 }
 
 // --- Contrast ---
-// Text must be readable in both themes. This reads the color variables in global.css and compares each text color with
-// each background, using the WCAG formulas.
+// Text must be readable in both themes. This reads the color variables in brand/tokens.css and compares each text color
+// with each background, using the WCAG formulas.
 
 // How bright a #rrggbb color looks, from 0 (black) to 1 (white).
 function luminance(hex) {
@@ -129,13 +129,13 @@ export function contrast(a, b) {
 // The #rrggbb variables set in the rule that starts with exactly this selector.
 function colors(css, selector) {
   const start = css.indexOf(`${selector} {`);
-  if (start < 0) throw new Error(`global.css has no rule for ${selector}`);
+  if (start < 0) throw new Error(`brand/tokens.css has no rule for ${selector}`);
   const rule = css.slice(start, css.indexOf('}', start));
   return Object.fromEntries([...rule.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map((m) => [m[1], m[2]]));
 }
 
-// The dark colors are written twice in global.css: once for the theme button and once for the system setting. The
-// contrast is checked on the first copy, and the second must be identical to it.
+// The dark colors are written twice in brand/tokens.css: once for the theme button and once for the system setting.
+// The contrast is checked on the first copy, and the second must be identical to it.
 export function contrastProblems(css) {
   const light = colors(css, ':root');
   const dark = colors(css, ":root[data-theme='dark']");
@@ -226,7 +226,7 @@ function main() {
     for (const url of external) problems.push(`${file} loads ${url} from another host`);
   }
 
-  problems.push(...contrastProblems(readFileSync(join(root, 'src/styles/global.css'), 'utf8')));
+  problems.push(...contrastProblems(readFileSync(join(root, 'brand/tokens.css'), 'utf8')));
 
   const bytes = homeBytes(dist);
   const size = `${Math.round(bytes / 1000)} KB of ${maxHomeBytes / 1000} KB`;
